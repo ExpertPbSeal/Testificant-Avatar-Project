@@ -1,4 +1,4 @@
-require("music_list.lua")
+require("music_list")
 
 local mainPage = action_wheel:newPage()
 local emotePage = action_wheel:newPage()
@@ -21,8 +21,8 @@ toMusicPlayer:onLeftClick(
 )
 
 local playerToMain = playerpage:newAction()
-playerToMain:item("design_decor:arrow_up_sign")
---playerToMain:item("barrier")
+--playerToMain:item("design_decor:arrow_up_sign")
+playerToMain:item("barrier")
 playerToMain:title("Back to main page")
 playerToMain:onLeftClick(
     function()
@@ -31,8 +31,8 @@ playerToMain:onLeftClick(
 )
 
 local randomplay = playerpage:newAction()
-randomplay:item("design_decor:glitch_warning_sign")
---randomplay:item("barrier")
+--randomplay:item("design_decor:glitch_warning_sign")
+randomplay:item("barrier")
 randomplay:title("Random Music")
 randomplay:onLeftClick(
     function()
@@ -78,8 +78,8 @@ end
 --Log Printer--
 local annoy = mainPage:newAction()
 --local dateTable = os.date("*t", os.time())
-annoy:item("create:clipboard")
---annoy:item("barrier")
+--annoy:item("create:clipboard")
+annoy:item("barrier")
 annoy:title("Show log")
 annoy:onLeftClick(
     function()
@@ -90,8 +90,8 @@ annoy:onLeftClick(
 
 --Emote Page--
 local toEmote = mainPage:newAction()
-toEmote:item("design_decor:silly_sign")
---toEmote:item("barrier")
+--toEmote:item("design_decor:silly_sign")
+toEmote:item("barrier")
 toEmote:title("Emotes")
 toEmote:onLeftClick(
     function()
@@ -151,8 +151,8 @@ death:onToggle(pings.dead)
 --Emote Page: Back to main--
 local toMain = emotePage:newAction()
 
-toMain:item("design_decor:arrow_up_sign")
---toMain:item("barrier")
+--toMain:item("design_decor:arrow_up_sign")
+toMain:item("barrier")
 toMain:title("Back to main page")
 toMain:onLeftClick(
     function()

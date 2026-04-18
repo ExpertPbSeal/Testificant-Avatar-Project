@@ -49,5 +49,3 @@ function events.TICK()
         cooldown = 0
     end
 end
-
-123
