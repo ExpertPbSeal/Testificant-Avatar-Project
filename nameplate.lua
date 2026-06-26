@@ -4,25 +4,47 @@
 require("data")
 local cooldown = 0
 local MAX_COOLDOWN = 200
-local NAMEPLATE = { bold = "true", text = 'Nameplate Initializing...', color = '#ffcc00ff'}
+local NAMEPLATE = { bold = true, text = 'Nameplate Initializing...', color = '#ffcc00ff'}
 
 -- Initialize content
 --nameplate.ALL:setText(toJson(NAMEPLATE))
-nameplate.CHAT:setText(toJson({data.NAMEPLATE_Main}))
-nameplate.LIST:setText(toJson({data.NAMEPLATE_Prefix,data.NAMEPLATE_Main}))
+nameplate.CHAT:setText(toJson(data.NAMEPLATE_Main))
+
+-- Deepseek Generated
+-- #################################################
+local listText = {}
+for _, v in ipairs(data.NAMEPLATE_Prefix) do table.insert(listText, v) end
+for _, v in ipairs(data.NAMEPLATE_Main) do table.insert(listText, v) end
+--log("ListText:",toJson(listText))                                                -- Debug
+nameplate.LIST:setText(toJson(listText))
+-- #################################################
+--nameplate.LIST:setText(toJson(data.NAMEPLATE_Prefix,data.NAMEPLATE_Main))
+
 nameplate.ENTITY:setText(toJson(data.NAMEPLATE))
 
 -- Simple content defination
 function pings.IsTyping()
-    NAMEPLATE = {data.NAMEPLATE_Typing,data.NAMEPLATE_Main}
-    --log("IsTyping",toJson(NAMEPLATE))
-    nameplate.LIST:setText(toJson(NAMEPLATE))
+-- ##################################################
+    local typing = {}
+    for _, v in ipairs(data.NAMEPLATE_Typing) do table.insert(typing, v) end
+    for _, v in ipairs(data.NAMEPLATE_Main) do table.insert(typing, v) end
+    nameplate.LIST:setText(toJson(typing))
+-- #################################################
+    -- NAMEPLATE = {data.NAMEPLATE_Typing,data.NAMEPLATE_Main}
+    --log("IsTyping",toJson(NAMEPLATE))                                          -- Debug
+    --nameplate.LIST:setText(toJson(NAMEPLATE))
 end
 
 function pings.EndsTyping()
-    NAMEPLATE = {data.NAMEPLATE_Prefix,data.NAMEPLATE_Main}
-    --log("EndsTyping",toJson(NAMEPLATE))
-    nameplate.LIST:setText(toJson(NAMEPLATE))
+-- ##################################################
+    local normal = {}
+    for _, v in ipairs(data.NAMEPLATE_Prefix) do table.insert(normal, v) end
+    for _, v in ipairs(data.NAMEPLATE_Main) do table.insert(normal, v) end
+    nameplate.LIST:setText(toJson(normal))
+-- ##################################################
+    --NAMEPLATE = {data.NAMEPLATE_Prefix,data.NAMEPLATE_Main}
+    --log("EndsTyping",toJson(NAMEPLATE))                                         -- Debug
+    --nameplate.LIST:setText(toJson(NAMEPLATE))
 end
 
 -- Main function
